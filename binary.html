@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Binary Search</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#11998e,#38ef7d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:rgba(0,0,0,0.2);
+    backdrop-filter: blur(20px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,255,255,0.4);
+    text-align:center;
+    color:white;
+}
+
+h2{
+    color:#ffff66;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    background:linear-gradient(to right,#ff9966,#ff5e62);
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#result{
+    margin-top:15px;
+    font-size:18px;
+    color:#ffff00;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>⚡ Binary Search</h2>
+
+<input type="text" id="arrayInput" placeholder="Enter sorted numbers (10,20,30,40)">
+<input type="number" id="searchValue" placeholder="Enter value">
+
+<br>
+<button onclick="binarySearch()">Search</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function binarySearch()
+{
+    let arr=document.getElementById("arrayInput").value.split(",").map(Number);
+    let value=Number(document.getElementById("searchValue").value);
+
+    let low=0;
+    let high=arr.length-1;
+    let pos=-1;
+
+    while(low<=high)
+    {
+        let mid=Math.floor((low+high)/2);
+
+        if(arr[mid]===value)
+        {
+            pos=mid;
+            break;
+        }
+        else if(arr[mid]<value)
+            low=mid+1;
+        else
+            high=mid-1;
+    }
+
+    if(pos!=-1)
+        document.getElementById("result").innerHTML="✅ Element found at index "+pos;
+    else
+        document.getElementById("result").innerHTML="❌ Element not found";
+}
+</script>
+
+</body>
+</html>
